@@ -1,0 +1,55 @@
+<h2 class="mb-4">Trang chủ</h2>
+
+<form method="get" action="/" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <label class="form-label">Nhà cung cấp</label>
+        <select name="supplier" class="form-select">
+      <option value="">-- Tất cả --</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= query.supplier == s._id ? 'selected' : '' %>><%= s.name %></option>
+      <% }) %>
+    </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Tên sản phẩm</label>
+        <input type="text" name="q" value="<%= query.q || '' %>" class="form-control" placeholder="Tìm theo tên..." />
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Nhà cung cấp</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if (products.length === 0) { %>
+            <tr>
+                <td colspan="4" class="text-center">Không có sản phẩm nào</td>
+            </tr>
+            <% } else { %>
+                <% products.forEach(p => { %>
+                    <tr>
+                        <td>
+                            <%= p.name %>
+                        </td>
+                        <td>
+                            <%= p.price %>
+                        </td>
+                        <td>
+                            <%= p.quantity %>
+                        </td>
+                        <td>
+                            <%= p.supplier ? p.supplier.name : '' %>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } %>
+    </tbody>
+</table>
