@@ -1,55 +1,49 @@
-<h2 class="mb-4">Trang chủ</h2>
+<h2 class="mb-4 text-center">Trang chủ hệ thống</h2>
 
-<form method="get" action="/" class="row g-3 mb-4">
-    <div class="col-md-4">
-        <label class="form-label">Nhà cung cấp</label>
-        <select name="supplier" class="form-select">
-      <option value="">-- Tất cả --</option>
-      <% suppliers.forEach(s => { %>
-        <option value="<%= s._id %>" <%= query.supplier == s._id ? 'selected' : '' %>><%= s.name %></option>
-      <% }) %>
-    </select>
-    </div>
-    <div class="col-md-4">
-        <label class="form-label">Tên sản phẩm</label>
-        <input type="text" name="q" value="<%= query.q || '' %>" class="form-control" placeholder="Tìm theo tên..." />
-    </div>
-    <div class="col-md-4 d-flex align-items-end">
-        <button type="submit" class="btn btn-primary">Tìm kiếm</button>
-    </div>
-</form>
-
-<table class="table table-bordered table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>Tên sản phẩm</th>
-            <th>Giá</th>
-            <th>Số lượng</th>
-            <th>Nhà cung cấp</th>
-        </tr>
-    </thead>
-    <tbody>
-        <% if (products.length === 0) { %>
-            <tr>
-                <td colspan="4" class="text-center">Không có sản phẩm nào</td>
-            </tr>
-            <% } else { %>
-                <% products.forEach(p => { %>
-                    <tr>
-                        <td>
-                            <%= p.name %>
-                        </td>
-                        <td>
-                            <%= p.price %>
-                        </td>
-                        <td>
-                            <%= p.quantity %>
-                        </td>
-                        <td>
-                            <%= p.supplier ? p.supplier.name : '' %>
-                        </td>
-                    </tr>
-                    <% }) %>
-                        <% } %>
-    </tbody>
-</table>
+<div class="row g-4">
+    <% if (!user) { %>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Đăng nhập</h5>
+                    <p class="card-text">Đăng nhập để sử dụng hệ thống.</p>
+                    <a href="/auth/login" class="btn btn-success">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Đăng ký</h5>
+                    <p class="card-text">Tạo tài khoản mới.</p>
+                    <a href="/auth/register" class="btn btn-warning">Đăng ký</a>
+                </div>
+            </div>
+        </div>
+        <% } else { %>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Quản lý sản phẩm</h5>
+                        <a href="/products" class="btn btn-primary">Vào sản phẩm</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Quản lý nhà cung cấp</h5>
+                        <a href="/suppliers" class="btn btn-primary">Vào nhà cung cấp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Đăng xuất</h5>
+                        <a href="/auth/logout" class="btn btn-danger">Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+</div>

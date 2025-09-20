@@ -35,6 +35,12 @@ app.use(session({
 }));
 
 app.use((req, res, next) => {
+    res.locals.user = req.session.user || null;
+    next();
+});
+
+
+app.use((req, res, next) => {
     res.locals.currentUser = req.session.user || null;
     next();
 });
@@ -45,10 +51,7 @@ app.use('/products', require('./routes/products'));
 app.use('/auth', require('./routes/auth'));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-app.use((req, res, next) => {
-    res.locals.user = req.session.user;
-    next();
-});
+
 
 
 const PORT = process.env.PORT || 3000;

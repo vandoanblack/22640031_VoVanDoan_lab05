@@ -17,3 +17,15 @@ router.post('/:id/edit', supplierController.edit);
 router.post('/:id/delete', supplierController.delete);
 
 module.exports = router;
+
+
+const { ensureAuth } = require('../middleware/auth');
+
+router.get('/', ensureAuth, supplierController.list);
+router.get('/create', ensureAuth, supplierController.showCreate);
+router.post('/create', ensureAuth, supplierController.create);
+router.get('/:id/edit', ensureAuth, supplierController.showEdit);
+router.post('/:id/edit', ensureAuth, supplierController.edit);
+router.post('/:id/delete', ensureAuth, supplierController.delete);
+
+module.exports = router;
